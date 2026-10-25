@@ -1,1 +1,2 @@
 Add name to users.csv, and username+name to the created excel (if not exist)
+Make sure password not to reset at first login
