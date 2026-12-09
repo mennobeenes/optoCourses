@@ -24,6 +24,7 @@ $requiredScopes = @(
 	'LicenseAssignment.ReadWrite.All'
 	'Organization.Read.All'
 	'User.ReadWrite.All'
+	'UserAuthenticationMethod.ReadWrite.All'
 )
 Connect-MgGraph -Scopes $requiredScopes -NoWelcome
 
@@ -140,7 +141,7 @@ $results = foreach ($row in $rows) {
 				mailNickname      = $mailNickname
 				otherMails        = @($privateEmail)
 				passwordProfile   = @{
-					forceChangePasswordNextSignIn = $true
+					forceChangePasswordNextSignIn = $false
 					password                      = $password
 				}
 				usageLocation     = $UsageLocation.ToUpperInvariant()
@@ -149,6 +150,12 @@ $results = foreach ($row in $rows) {
 
 			if ($PSCmdlet.ShouldProcess($username, 'Create Entra user')) {
 				$user = Invoke-MgGraphRequest -Method POST -Uri '/v1.0/users' -Body ($createBody | ConvertTo-Json -Depth 5)
+			}
+
+			# Register privateEmail as an authentication method so it can be used for self-service password reset.
+			if ($user -and $PSCmdlet.ShouldProcess($username, "Register password reset email $privateEmail")) {
+				$emailMethodBody = @{ emailAddress = $privateEmail }
+				Invoke-MgGraphRequest -Method POST -Uri "/v1.0/users/$($user.id)/authentication/emailMethods" -Body ($emailMethodBody | ConvertTo-Json) | Out-Null
 			}
 		}
 
