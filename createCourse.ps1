@@ -13,6 +13,9 @@ param(
 	[ValidateNotNullOrEmpty()]
 	[string]$AssignmentName = 'OptodermGP Casuïstiek',
 
+	[ValidateNotNullOrEmpty()]
+	[string]$AssignmentInstructions = '<p>U kunt uw Huiswerk.pptx bestand eenvoudig binnen de app bewerken (zonder te downloaden).</p><p>Zodra u gereed bent klikt u rechtsboven op Inleveren (belangrijk)!</p>',
+
 	[ValidateScript({ Test-Path -LiteralPath $_ -PathType Leaf })]
 	[string]$HomeworkPath = (Join-Path $PSScriptRoot 'Huiswerk.pptx'),
 
@@ -463,6 +466,10 @@ $statusWorkbookUrl = Add-StatusWorkbook `
 
 $assignmentBody = @{
 	displayName          = $AssignmentName
+	instructions         = @{
+		contentType = 'html'
+		content     = $AssignmentInstructions
+	}
 	dueDateTime          = $DueDateTime.ToUniversalTime().ToString('o')
 	assignTo             = @{
 		'@odata.type' = '#microsoft.graph.educationAssignmentClassRecipient'
