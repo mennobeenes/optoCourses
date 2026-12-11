@@ -14,7 +14,7 @@ param(
 	[string]$AssignmentName = 'OptodermGP Casuïstiek',
 
 	[ValidateNotNullOrEmpty()]
-	[string]$AssignmentInstructions = '<p>U kunt uw Huiswerk.pptx bestand eenvoudig binnen de app bewerken (zonder te downloaden).</p><p>Zodra u gereed bent klikt u rechtsboven op Inleveren (belangrijk)!</p>',
+	[string]$AssignmentInstructions = '<p>U kunt uw Huiswerk.pptx bestand eenvoudig binnen de app bewerken door erop te klikken (niet downloaden).</p><p>Zodra u gereed bent klikt u rechtsboven op Inleveren (belangrijk)!</p>',
 
 	[ValidateScript({ Test-Path -LiteralPath $_ -PathType Leaf })]
 	[string]$HomeworkPath = (Join-Path $PSScriptRoot 'Huiswerk.pptx'),
